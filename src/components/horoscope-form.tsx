@@ -70,11 +70,11 @@ export function HoroscopeForm() {
   }
 
   return (
-    <Card className="w-full max-w-lg mx-auto bg-transparent border-2 border-primary/10 shadow-2xl shadow-primary/10 rounded-2xl animate-fade-in-up">
+    <Card className="w-full max-w-lg mx-auto bg-card/50 border-2 border-primary/10 shadow-2xl shadow-primary/10 rounded-2xl animate-fade-in-up">
       <CardHeader>
         <CardTitle className="text-3xl font-headline text-center text-primary-foreground">Enter Your Birth Details</CardTitle>
         <CardDescription className="text-center !mt-2 text-muted-foreground">
-          Provide your birth information to receive a personalized daily horoscope.
+          Your birth information is key to unlocking your cosmic blueprint.
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -125,6 +125,9 @@ export function HoroscopeForm() {
                       <PopoverContent className="w-auto p-0" align="start">
                         <Calendar
                           mode="single"
+                          captionLayout="dropdown-buttons"
+                          fromYear={1920}
+                          toYear={new Date().getFullYear()}
                           selected={field.value}
                           onSelect={field.onChange}
                           disabled={(date) => date > new Date() || date < new Date('1900-01-01')}
@@ -170,7 +173,7 @@ export function HoroscopeForm() {
                   )}
                 />
               </div>
-              <Button type="submit" className="w-full bg-gradient-to-r from-primary to-accent hover:from-primary/90 hover:to-accent/90 text-white font-bold tracking-wider transition-all duration-300 ease-in-out transform hover:scale-105" size="lg">
+              <Button type="submit" className="w-full bg-gradient-to-r from-primary to-accent hover:from-primary/90 hover:to-accent/90 text-primary-foreground font-bold tracking-wider transition-all duration-300 ease-in-out transform hover:scale-105" size="lg">
                 Reveal My Horoscope
               </Button>
             </form>

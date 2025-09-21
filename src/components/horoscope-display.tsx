@@ -78,7 +78,7 @@ export function HoroscopeDisplay() {
         <p className="text-xl text-muted-foreground">You are a {zodiacSign}. Here's your cosmic reading for today.</p>
       </div>
 
-      <Card className="bg-transparent border-primary/20 shadow-lg shadow-primary/10">
+      <Card className="bg-card/50 border-primary/20 shadow-2xl shadow-primary/10 rounded-2xl">
         <CardHeader>
           <CardTitle className="text-2xl font-headline text-primary flex items-center gap-2"><Sparkles className="h-5 w-5" /> Your Daily Horoscope</CardTitle>
         </CardHeader>
@@ -87,7 +87,7 @@ export function HoroscopeDisplay() {
         </CardContent>
       </Card>
 
-      <Card className="bg-transparent border-accent/20 shadow-lg shadow-accent/10">
+      <Card className="bg-card/50 border-accent/20 shadow-2xl shadow-accent/10 rounded-2xl">
         <CardHeader>
           <CardTitle className="text-2xl font-headline text-accent">Cosmic Fact</CardTitle>
         </CardHeader>
@@ -99,14 +99,14 @@ export function HoroscopeDisplay() {
       <div className="text-center space-y-4 py-6">
         <p className="font-headline tracking-widest text-muted-foreground">SHARE YOUR COSMIC INSIGHT</p>
         <div className="flex justify-center items-center gap-4">
-          <Button variant="outline" size="icon" onClick={() => handleShare('twitter')} aria-label="Share on Twitter" className="rounded-full border-primary/30 hover:bg-primary/10 hover:text-primary">
+          <Button variant="outline" size="icon" onClick={() => handleShare('twitter')} aria-label="Share on Twitter" className="rounded-full border-primary/30 hover:bg-primary/10 hover:text-primary transition-all duration-300 transform hover:scale-110">
             <Twitter className="h-5 w-5" />
           </Button>
-          <Button variant="outline" size="icon" onClick={() => handleShare('facebook')} aria-label="Share on Facebook" className="rounded-full border-primary/30 hover:bg-primary/10 hover:text-primary">
+          <Button variant="outline" size="icon" onClick={() => handleShare('facebook')} aria-label="Share on Facebook" className="rounded-full border-primary/30 hover:bg-primary/10 hover:text-primary transition-all duration-300 transform hover:scale-110">
             <Facebook className="h-5 w-5" />
           </Button>
           {typeof navigator !== 'undefined' && navigator.share && (
-            <Button variant="outline" size="icon" onClick={() => handleShare('native')} aria-label="Share" className="rounded-full border-primary/30 hover:bg-primary/10 hover:text-primary">
+            <Button variant="outline" size="icon" onClick={() => handleShare('native')} aria-label="Share" className="rounded-full border-primary/30 hover:bg-primary/10 hover:text-primary transition-all duration-300 transform hover:scale-110">
               <Share2 className="h-5 w-5" />
             </Button>
           )}
@@ -119,7 +119,7 @@ export function HoroscopeDisplay() {
         <Button variant="ghost" onClick={() => {
             localStorage.removeItem('horoscopeResult');
             router.push('/');
-        }} className="hover:text-primary">
+        }} className="hover:text-primary transition-colors">
             <ArrowLeft className="mr-2 h-4 w-4"/>
             Check Another Profile
         </Button>
