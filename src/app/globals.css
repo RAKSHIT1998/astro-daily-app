@@ -6,22 +6,22 @@
   :root {
     --background: 224 71% 4%;
     --foreground: 210 40% 98%;
-    --card: 224 71% 4%;
+    --card: 222 84% 4.9%;
     --card-foreground: 210 40% 98%;
-    --popover: 224 71% 4%;
+    --popover: 222 84% 4.9%;
     --popover-foreground: 210 40% 98%;
     --primary: 263 80% 70%;
     --primary-foreground: 263 47.1% 11.2%;
-    --secondary: 215 28% 17%;
+    --secondary: 217.2 32.6% 17.5%;
     --secondary-foreground: 210 40% 98%;
-    --muted: 215 28% 17%;
-    --muted-foreground: 216 12% 64%;
-    --accent: 283 80% 60%;
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 300 80% 70%;
     --accent-foreground: 210 40% 98%;
-    --destructive: 0 63% 31%;
+    --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 210 40% 98%;
-    --border: 215 28% 17%;
-    --input: 215 28% 17%;
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
     --ring: 263 80% 70%;
     --radius: 0.5rem;
     --chart-1: 12 76% 61%;
@@ -34,22 +34,22 @@
   .dark {
     --background: 224 71% 4%;
     --foreground: 210 40% 98%;
-    --card: 224 71% 4%;
+    --card: 222 84% 4.9%;
     --card-foreground: 210 40% 98%;
-    --popover: 224 71% 4%;
+    --popover: 222 84% 4.9%;
     --popover-foreground: 210 40% 98%;
     --primary: 263 80% 70%;
     --primary-foreground: 263 47.1% 11.2%;
-    --secondary: 215 28% 17%;
+    --secondary: 217.2 32.6% 17.5%;
     --secondary-foreground: 210 40% 98%;
-    --muted: 215 28% 17%;
-    --muted-foreground: 216 12% 64%;
-    --accent: 283 80% 60%;
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 300 80% 70%;
     --accent-foreground: 210 40% 98%;
-    --destructive: 0 63% 31%;
+    --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 210 40% 98%;
-    --border: 215 28% 17%;
-    --input: 215 28% 17%;
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
     --ring: 263 80% 70%;
     --chart-1: 220 70% 50%;
     --chart-2: 160 60% 45%;
@@ -90,4 +90,10 @@
 
 .animate-twinkle {
   animation: twinkle infinite alternate;
+}
+
+@layer utilities {
+  .glass-card {
+    @apply bg-card/50 backdrop-blur-lg border border-primary/10 shadow-2xl shadow-primary/10 rounded-2xl;
+  }
 }

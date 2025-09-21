@@ -50,7 +50,7 @@ const months = [
 
 const currentYear = new Date().getFullYear();
 const years = Array.from({ length: 100 }, (_, i) => ({ value: (currentYear - i).toString(), label: (currentYear - i).toString() }));
-const days = Array.from({ length: 31 }, (_, i) => ({ value: (i + 1).toString(), label: (i + 1).toString()}));
+const days = Array.from({ length: 31 }, (_, i) => ({ value: (i + 1).toString().padStart(2, '0'), label: (i + 1).toString()}));
 
 
 export function HoroscopeForm() {
@@ -94,7 +94,7 @@ export function HoroscopeForm() {
 
     const input = {
       name: values.name,
-      dateOfBirth: `${values.year}-${values.month}-${values.day.padStart(2, '0')}`,
+      dateOfBirth: `${values.year}-${values.month}-${values.day}`,
       timeOfBirth: values.timeOfBirth,
       placeOfBirth: values.placeOfBirth
     };
@@ -120,7 +120,7 @@ export function HoroscopeForm() {
   }
 
   return (
-    <Card className="w-full max-w-lg mx-auto bg-card/50 border-2 border-primary/10 shadow-2xl shadow-primary/10 rounded-2xl animate-fade-in-up">
+    <Card className="w-full max-w-lg mx-auto glass-card animate-fade-in-up">
       <CardHeader>
         <CardTitle className="text-3xl font-headline text-center text-primary-foreground">Enter Your Birth Details</CardTitle>
         <CardDescription className="text-center !mt-2 text-muted-foreground">
@@ -247,7 +247,7 @@ export function HoroscopeForm() {
                   )}
                 />
               </div>
-              <Button type="submit" className="w-full bg-gradient-to-r from-primary to-accent hover:from-primary/90 hover:to-accent/90 text-primary-foreground font-bold tracking-wider transition-all duration-300 ease-in-out transform hover:scale-105" size="lg">
+              <Button type="submit" className="w-full bg-gradient-to-r from-primary to-accent hover:shadow-lg hover:shadow-primary/20 text-primary-foreground font-bold tracking-wider transition-all duration-300 ease-in-out transform hover:scale-105" size="lg">
                 Reveal My Horoscope
               </Button>
             </form>

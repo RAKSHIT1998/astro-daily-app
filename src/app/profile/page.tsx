@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
-import { User, MapPin, Clock, Save, Trash2 } from 'lucide-react';
+import { User, MapPin, Clock, Save, Trash2, CalendarDays } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
   Select,
@@ -45,7 +45,7 @@ const months = [
 
 const currentYear = new Date().getFullYear();
 const years = Array.from({ length: 100 }, (_, i) => ({ value: (currentYear - i).toString(), label: (currentYear - i).toString() }));
-const days = Array.from({ length: 31 }, (_, i) => ({ value: (i + 1).toString(), label: (i + 1).toString()}));
+const days = Array.from({ length: 31 }, (_, i) => ({ value: (i + 1).toString().padStart(2, '0'), label: (i + 1).toString()}));
 
 
 export default function ProfilePage() {
@@ -119,7 +119,7 @@ export default function ProfilePage() {
 
   return (
     <div className="min-h-screen w-full flex flex-col items-center justify-start p-4 md:p-8">
-      <Card className="w-full max-w-lg mx-auto bg-card/50 border-2 border-primary/10 shadow-2xl shadow-primary/10 rounded-2xl animate-fade-in-up">
+      <Card className="w-full max-w-lg mx-auto glass-card animate-fade-in-up">
         <CardHeader>
           <CardTitle className="text-3xl font-headline text-center text-primary-foreground">Your Cosmic Profile</CardTitle>
           <CardDescription className="text-center !mt-2 text-muted-foreground">
@@ -176,7 +176,7 @@ export default function ProfilePage() {
                           <FormControl>
                             <SelectTrigger>
                               <SelectValue placeholder="Day" />
-                            </Trigger>
+                            </SelectTrigger>
                           </FormControl>
                           <SelectContent>
                             {days.map(d => <SelectItem key={d.value} value={d.value}>{d.label}</SelectItem>)}
@@ -241,12 +241,12 @@ export default function ProfilePage() {
                   )}
                 />
               </div>
-              <div className="flex flex-col sm:flex-row gap-4">
-                <Button type="submit" className="w-full bg-gradient-to-r from-primary to-accent hover:from-primary/90 hover:to-accent/90 text-primary-foreground font-bold tracking-wider transition-all duration-300 ease-in-out transform hover:scale-105" size="lg">
+              <div className="flex flex-col sm:flex-row gap-4 pt-4">
+                <Button type="submit" className="w-full bg-gradient-to-r from-primary to-accent hover:shadow-lg hover:shadow-primary/20 text-primary-foreground font-bold tracking-wider transition-all duration-300 ease-in-out transform hover:scale-105" size="lg">
                     <Save className="mr-2 h-5 w-5"/>
                     Save Profile
                 </Button>
-                <Button type="button" variant="destructive" onClick={handleClearProfile} className="w-full sm:w-auto" size="lg">
+                <Button type="button" variant="outline" onClick={handleClearProfile} className="w-full sm:w-auto" size="lg">
                     <Trash2 className="mr-2 h-5 w-5"/>
                     Clear
                 </Button>
