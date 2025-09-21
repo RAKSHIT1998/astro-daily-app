@@ -60,18 +60,35 @@ export function ShareModal({ isOpen, onClose, horoscopeData }: ShareModalProps) 
 
     if (platform === 'native' && navigator.share) {
         try {
-            const response = await fetch(imageUrl);
-            const blob = await response.blob();
-            const file = new File([blob], 'astro-daily-horoscope.png', { type: 'image/png' });
-
-            await navigator.share({
-                title: 'My Astro Daily Horoscope',
-                text: text,
-                files: [file],
-            });
+            // Browsers are strict about navigator.share(). Let's try sharing text and URL first.
+            // Sharing files can be tricky and permission-sensitive.
+            if (navigator.canShare({ title: 'My Astro Daily Horoscope', text, url: shareUrl })) {
+                 await navigator.share({
+                    title: 'My Astro Daily Horoscope',
+                    text: text,
+                    url: shareUrl,
+                });
+            } else {
+                 // Fallback for when file sharing is not supported, but native share is.
+                const response = await fetch(imageUrl);
+                const blob = await response.blob();
+                const file = new File([blob], 'astro-daily-horoscope.png', { type: 'image/png' });
+                 if (navigator.canShare({ files: [file] })) {
+                    await navigator.share({
+                        files: [file],
+                        title: 'My Astro Daily Horoscope',
+                        text: text,
+                    });
+                } else {
+                    throw new Error("Cannot share files on this browser.");
+                }
+            }
         } catch (error) {
             console.error('Error sharing:', error);
-            toast({ variant: "destructive", title: "Sharing failed", description: "Could not open share dialog." });
+            // Don't show a toast if the user cancelled the share dialog
+            if ((error as Error).name !== 'AbortError') {
+              toast({ variant: "destructive", title: "Sharing failed", description: "Could not open share dialog. Try downloading the image instead." });
+            }
         }
     } else if (platform === 'instagram') {
         toast({

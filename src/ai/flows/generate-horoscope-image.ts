@@ -11,7 +11,7 @@
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
 
-export const GenerateHoroscopeImageInputSchema = z.object({
+const GenerateHoroscopeImageInputSchema = z.object({
   name: z.string().describe("The user's name."),
   zodiacSign: z.string().describe('The user\'s zodiac sign.'),
   horoscope: z.string().describe('The personalized daily horoscope text.'),
@@ -20,7 +20,7 @@ export type GenerateHoroscopeImageInput = z.infer<
   typeof GenerateHoroscopeImageInputSchema
 >;
 
-export const GenerateHoroscopeImageOutputSchema = z.object({
+const GenerateHoroscopeImageOutputSchema = z.object({
   imageUrl: z.string().describe('The data URI of the generated image.'),
 });
 export type GenerateHoroscopeImageOutput = z.infer<
