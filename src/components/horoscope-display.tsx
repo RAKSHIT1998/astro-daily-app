@@ -122,7 +122,7 @@ export function HoroscopeDisplay() {
         </CardHeader>
         <CardContent>
           <ul className="space-y-2">
-            {result.thingsToAvoid.map((item, index) => (
+            {result.thingsToAvoid && result.thingsToAvoid.map((item, index) => (
                 <li key={index} className="text-lg font-body text-foreground/90 list-disc list-inside">{item}</li>
             ))}
           </ul>
