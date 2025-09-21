@@ -7,7 +7,7 @@ import { getZodiacSign, type ZodiacSign } from '@/lib/zodiac';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
-import { Twitter, Facebook, Share2, ArrowLeft } from 'lucide-react';
+import { Twitter, Facebook, Share2, ArrowLeft, Sparkles } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
 import { ZodiacIcon } from '@/components/icons/zodiac-icons';
 import { useToast } from '@/hooks/use-toast';
@@ -71,42 +71,42 @@ export function HoroscopeDisplay() {
   }
 
   return (
-    <div className="w-full max-w-4xl mx-auto space-y-8 my-10">
-      <div className="text-center space-y-2">
-        <ZodiacIcon sign={zodiacSign} className="h-20 w-20 mx-auto text-accent" />
-        <h1 className="text-4xl md:text-5xl font-headline">Hello, {result.name}!</h1>
+    <div className="w-full max-w-4xl mx-auto space-y-8 my-10 animate-fade-in-up">
+      <div className="text-center space-y-4">
+        <ZodiacIcon sign={zodiacSign} className="h-24 w-24 mx-auto text-primary drop-shadow-[0_0_15px_rgba(170,120,255,0.6)]" />
+        <h1 className="text-4xl md:text-5xl font-headline tracking-wide">Hello, {result.name}!</h1>
         <p className="text-xl text-muted-foreground">You are a {zodiacSign}. Here's your cosmic reading for today.</p>
       </div>
 
-      <Card className="bg-card/80 backdrop-blur-sm border-primary/20 shadow-lg">
+      <Card className="bg-transparent border-primary/20 shadow-lg shadow-primary/10">
         <CardHeader>
-          <CardTitle className="text-2xl font-headline text-primary">Your Daily Horoscope</CardTitle>
+          <CardTitle className="text-2xl font-headline text-primary flex items-center gap-2"><Sparkles className="h-5 w-5" /> Your Daily Horoscope</CardTitle>
         </CardHeader>
         <CardContent>
-          <p className="text-lg leading-relaxed font-body whitespace-pre-line">{result.horoscope}</p>
+          <p className="text-lg leading-relaxed font-body whitespace-pre-line text-foreground/90">{result.horoscope}</p>
         </CardContent>
       </Card>
 
-      <Card className="bg-card/80 backdrop-blur-sm border-accent/20 shadow-lg">
+      <Card className="bg-transparent border-accent/20 shadow-lg shadow-accent/10">
         <CardHeader>
           <CardTitle className="text-2xl font-headline text-accent">Cosmic Fact</CardTitle>
         </CardHeader>
         <CardContent>
-          <p className="text-lg leading-relaxed font-body">{result.astrologicalFact}</p>
+          <p className="text-lg leading-relaxed font-body text-foreground/90">{result.astrologicalFact}</p>
         </CardContent>
       </Card>
 
       <div className="text-center space-y-4 py-6">
         <p className="font-headline tracking-widest text-muted-foreground">SHARE YOUR COSMIC INSIGHT</p>
         <div className="flex justify-center items-center gap-4">
-          <Button variant="outline" size="icon" onClick={() => handleShare('twitter')} aria-label="Share on Twitter">
+          <Button variant="outline" size="icon" onClick={() => handleShare('twitter')} aria-label="Share on Twitter" className="rounded-full border-primary/30 hover:bg-primary/10 hover:text-primary">
             <Twitter className="h-5 w-5" />
           </Button>
-          <Button variant="outline" size="icon" onClick={() => handleShare('facebook')} aria-label="Share on Facebook">
+          <Button variant="outline" size="icon" onClick={() => handleShare('facebook')} aria-label="Share on Facebook" className="rounded-full border-primary/30 hover:bg-primary/10 hover:text-primary">
             <Facebook className="h-5 w-5" />
           </Button>
           {typeof navigator !== 'undefined' && navigator.share && (
-            <Button variant="outline" size="icon" onClick={() => handleShare('native')} aria-label="Share">
+            <Button variant="outline" size="icon" onClick={() => handleShare('native')} aria-label="Share" className="rounded-full border-primary/30 hover:bg-primary/10 hover:text-primary">
               <Share2 className="h-5 w-5" />
             </Button>
           )}
@@ -119,7 +119,7 @@ export function HoroscopeDisplay() {
         <Button variant="ghost" onClick={() => {
             localStorage.removeItem('horoscopeResult');
             router.push('/');
-        }}>
+        }} className="hover:text-primary">
             <ArrowLeft className="mr-2 h-4 w-4"/>
             Check Another Profile
         </Button>
@@ -131,23 +131,23 @@ export function HoroscopeDisplay() {
 const LoadingSkeleton = () => (
     <div className="w-full max-w-4xl mx-auto space-y-8 my-10 animate-pulse">
         <div className="text-center space-y-4">
-            <Skeleton className="h-20 w-20 rounded-full mx-auto" />
-            <Skeleton className="h-10 w-64 mx-auto" />
-            <Skeleton className="h-6 w-80 mx-auto" />
+            <Skeleton className="h-24 w-24 rounded-full mx-auto bg-muted/50" />
+            <Skeleton className="h-10 w-64 mx-auto bg-muted/50" />
+            <Skeleton className="h-6 w-80 mx-auto bg-muted/50" />
         </div>
-        <Card className="bg-card/80">
-            <CardHeader><Skeleton className="h-8 w-48" /></CardHeader>
+        <Card className="bg-transparent border-primary/20">
+            <CardHeader><Skeleton className="h-8 w-48 bg-muted/50" /></CardHeader>
             <CardContent className="space-y-2">
-                <Skeleton className="h-4 w-full" />
-                <Skeleton className="h-4 w-full" />
-                <Skeleton className="h-4 w-5/6" />
+                <Skeleton className="h-4 w-full bg-muted/50" />
+                <Skeleton className="h-4 w-full bg-muted/50" />
+                <Skeleton className="h-4 w-5/6 bg-muted/50" />
             </CardContent>
         </Card>
-        <Card className="bg-card/80">
-            <CardHeader><Skeleton className="h-8 w-40" /></CardHeader>
+        <Card className="bg-transparent border-accent/20">
+            <CardHeader><Skeleton className="h-8 w-40 bg-muted/50" /></CardHeader>
             <CardContent className="space-y-2">
-                <Skeleton className="h-4 w-full" />
-                <Skeleton className="h-4 w-2/3" />
+                <Skeleton className="h-4 w-full bg-muted/50" />
+                <Skeleton className="h-4 w-2/3 bg-muted/50" />
             </CardContent>
         </Card>
     </div>

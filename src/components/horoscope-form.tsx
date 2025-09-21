@@ -70,10 +70,10 @@ export function HoroscopeForm() {
   }
 
   return (
-    <Card className="w-full max-w-lg mx-auto bg-card/80 backdrop-blur-sm border-primary/20 shadow-lg">
+    <Card className="w-full max-w-lg mx-auto bg-transparent border-2 border-primary/10 shadow-2xl shadow-primary/10 rounded-2xl animate-fade-in-up">
       <CardHeader>
-        <CardTitle className="text-3xl font-headline text-center">Enter Your Birth Details</CardTitle>
-        <CardDescription className="text-center !mt-2">
+        <CardTitle className="text-3xl font-headline text-center text-primary-foreground">Enter Your Birth Details</CardTitle>
+        <CardDescription className="text-center !mt-2 text-muted-foreground">
           Provide your birth information to receive a personalized daily horoscope.
         </CardDescription>
       </CardHeader>
@@ -170,7 +170,7 @@ export function HoroscopeForm() {
                   )}
                 />
               </div>
-              <Button type="submit" className="w-full bg-accent hover:bg-accent/90 text-accent-foreground" size="lg">
+              <Button type="submit" className="w-full bg-gradient-to-r from-primary to-accent hover:from-primary/90 hover:to-accent/90 text-white font-bold tracking-wider transition-all duration-300 ease-in-out transform hover:scale-105" size="lg">
                 Reveal My Horoscope
               </Button>
             </form>
