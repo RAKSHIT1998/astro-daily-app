@@ -2,6 +2,7 @@
 'use server';
 
 import { generateDailyHoroscope, GenerateDailyHoroscopeInput } from '@/ai/flows/generate-daily-horoscope';
+import { generateHoroscopeImage, GenerateHoroscopeImageInput } from '@/ai/flows/generate-horoscope-image';
 import { z } from 'zod';
 
 const formSchema = z.object({
@@ -59,5 +60,15 @@ export async function getHoroscopeAction(input: GenerateDailyHoroscopeInput): Pr
   } catch (error) {
     console.error(error);
     return { success: false, error: 'An unexpected error occurred while consulting the stars. Please try again.' };
+  }
+}
+
+export async function getHoroscopeImageAction(input: GenerateHoroscopeImageInput): Promise<{imageUrl?: string, error?: string}> {
+  try {
+    const result = await generateHoroscopeImage(input);
+    return { imageUrl: result.imageUrl };
+  } catch (error) {
+    console.error("Image generation failed:", error);
+    return { error: 'Failed to create your shareable horoscope image. Please try again.' };
   }
 }
