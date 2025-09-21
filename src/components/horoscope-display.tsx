@@ -7,7 +7,7 @@ import { getZodiacSign, type ZodiacSign } from '@/lib/zodiac';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
-import { Twitter, Facebook, Share2, ArrowLeft, Sparkles } from 'lucide-react';
+import { Twitter, Facebook, Share2, ArrowLeft, Sparkles, Gem, Palette, ShieldAlert, Instagram } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
 import { ZodiacIcon } from '@/components/icons/zodiac-icons';
 import { useToast } from '@/hooks/use-toast';
@@ -41,7 +41,7 @@ export function HoroscopeDisplay() {
     }
   }, [router, toast]);
 
-  const handleShare = async (platform: 'twitter' | 'facebook' | 'native') => {
+  const handleShare = async (platform: 'twitter' | 'facebook' | 'native' | 'instagram') => {
     if (!result) return;
     const text = `My daily horoscope from Astro Daily: "${result.horoscope.substring(0, 100)}..."`;
     const url = window.location.origin + '/horoscope';
@@ -61,6 +61,11 @@ export function HoroscopeDisplay() {
             console.error('Error sharing:', error);
             toast({ title: "Sharing failed", description: "Could not open share dialog." });
         }
+    } else if (platform === 'instagram') {
+        toast({
+            title: "Share on Instagram",
+            description: "To share on Instagram, open the app and upload a screenshot of your horoscope!",
+          });
     } else if (platform === 'twitter' || platform === 'facebook') {
         window.open(shareUrl[platform], '_blank');
     }
@@ -86,6 +91,43 @@ export function HoroscopeDisplay() {
           <p className="text-lg leading-relaxed font-body whitespace-pre-line text-foreground/90">{result.horoscope}</p>
         </CardContent>
       </Card>
+      
+      <div className="grid md:grid-cols-2 gap-8">
+        <Card className="bg-card/50 border-accent/20 shadow-2xl shadow-accent/10 rounded-2xl">
+            <CardHeader>
+              <CardTitle className="text-2xl font-headline text-accent flex items-center gap-3">
+                <Palette className="h-6 w-6" /> Lucky Color
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="flex items-center gap-4">
+              <div className="w-12 h-12 rounded-lg" style={{ backgroundColor: result.luckyColor }} />
+              <p className="text-2xl font-bold font-headline tracking-wider">{result.luckyColor}</p>
+            </CardContent>
+        </Card>
+        <Card className="bg-card/50 border-accent/20 shadow-2xl shadow-accent/10 rounded-2xl">
+            <CardHeader>
+              <CardTitle className="text-2xl font-headline text-accent flex items-center gap-3">
+                <Gem className="h-6 w-6" /> Lucky Number
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <p className="text-5xl font-bold font-headline text-center">{result.luckyNumber}</p>
+            </CardContent>
+        </Card>
+      </div>
+      
+      <Card className="bg-card/50 border-destructive/20 shadow-2xl shadow-destructive/10 rounded-2xl">
+        <CardHeader>
+          <CardTitle className="text-2xl font-headline text-destructive flex items-center gap-3"><ShieldAlert className="h-6 w-6" /> Things to Avoid</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <ul className="space-y-2">
+            {result.thingsToAvoid.map((item, index) => (
+                <li key={index} className="text-lg font-body text-foreground/90 list-disc list-inside">{item}</li>
+            ))}
+          </ul>
+        </CardContent>
+      </Card>
 
       <Card className="bg-card/50 border-accent/20 shadow-2xl shadow-accent/10 rounded-2xl">
         <CardHeader>
@@ -105,6 +147,9 @@ export function HoroscopeDisplay() {
           <Button variant="outline" size="icon" onClick={() => handleShare('facebook')} aria-label="Share on Facebook" className="rounded-full border-primary/30 hover:bg-primary/10 hover:text-primary transition-all duration-300 transform hover:scale-110">
             <Facebook className="h-5 w-5" />
           </Button>
+          <Button variant="outline" size="icon" onClick={() => handleShare('instagram')} aria-label="Share on Instagram" className="rounded-full border-primary/30 hover:bg-primary/10 hover:text-primary transition-all duration-300 transform hover:scale-110">
+            <Instagram className="h-5 w-5" />
+          </Button>
           {typeof navigator !== 'undefined' && navigator.share && (
             <Button variant="outline" size="icon" onClick={() => handleShare('native')} aria-label="Share" className="rounded-full border-primary/30 hover:bg-primary/10 hover:text-primary transition-all duration-300 transform hover:scale-110">
               <Share2 className="h-5 w-5" />
@@ -117,7 +162,6 @@ export function HoroscopeDisplay() {
 
       <div className="text-center">
         <Button variant="ghost" onClick={() => {
-            localStorage.removeItem('horoscopeResult');
             router.push('/');
         }} className="hover:text-primary transition-colors">
             <ArrowLeft className="mr-2 h-4 w-4"/>

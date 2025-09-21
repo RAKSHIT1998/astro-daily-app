@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -9,11 +9,16 @@ import { format } from 'date-fns';
 import { CalendarIcon, User, MapPin, Clock } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
-import { Calendar } from '@/components/ui/calendar';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
-import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { useToast } from '@/hooks/use-toast';
 import { cn } from '@/lib/utils';
 import { getHoroscopeAction } from '@/app/actions';
@@ -21,9 +26,9 @@ import { ZodiacWheel } from './zodiac-wheel';
 
 const formSchema = z.object({
   name: z.string().min(2, { message: 'We need your name to personalize your reading.' }),
-  dateOfBirth: z.date({
-    required_error: 'Your date of birth is essential for an accurate horoscope.',
-  }),
+  day: z.string().min(1, { message: 'Day is required.'}),
+  month: z.string().min(1, { message: 'Month is required.' }),
+  year: z.string().min(4, { message: 'Year is required.' }),
   timeOfBirth: z.string().regex(/^([0-1]?[0-9]|2[0-3]):[0-5][0-9]$/, {
     message: 'Please enter time in 24-hour format (e.g., 14:30).',
   }),
@@ -31,6 +36,22 @@ const formSchema = z.object({
     message: 'Your place of birth helps us calculate your cosmic alignment.',
   }),
 });
+
+type UserProfile = z.infer<typeof formSchema>;
+
+const months = [
+  { value: '01', label: 'January' }, { value: '02', label: 'February' },
+  { value: '03', label: 'March' }, { value: '04', label: 'April' },
+  { value: '05', label: 'May' }, { value: '06', label: 'June' },
+  { value: '07', label: 'July' }, { value: '08', label: 'August' },
+  { value: '09', label: 'September' }, { value: '10', label: 'October' },
+  { value: '11', label: 'November' }, { value: '12', label: 'December' },
+];
+
+const currentYear = new Date().getFullYear();
+const years = Array.from({ length: 100 }, (_, i) => ({ value: (currentYear - i).toString(), label: (currentYear - i).toString() }));
+const days = Array.from({ length: 31 }, (_, i) => ({ value: (i + 1).toString(), label: (i + 1).toString()}));
+
 
 export function HoroscopeForm() {
   const router = useRouter();
@@ -43,14 +64,39 @@ export function HoroscopeForm() {
       name: '',
       timeOfBirth: '',
       placeOfBirth: '',
+      day: '',
+      month: '',
+      year: '',
     },
   });
 
+  useEffect(() => {
+    try {
+      const storedProfile = localStorage.getItem('userProfile');
+      if (storedProfile) {
+        const profile: UserProfile = JSON.parse(storedProfile);
+        form.reset(profile);
+      }
+    } catch (error) {
+      console.error("Failed to parse user profile", error);
+    }
+  }, [form]);
+
+
   async function onSubmit(values: z.infer<typeof formSchema>) {
     setIsLoading(true);
+    
+    try {
+      localStorage.setItem('userProfile', JSON.stringify(values));
+    } catch (error) {
+      console.error("Could not save user profile to localStorage", error);
+    }
+
     const input = {
-      ...values,
-      dateOfBirth: format(values.dateOfBirth, 'yyyy-MM-dd'),
+      name: values.name,
+      dateOfBirth: `${values.year}-${values.month}-${values.day.padStart(2, '0')}`,
+      timeOfBirth: values.timeOfBirth,
+      placeOfBirth: values.placeOfBirth
     };
     
     const result = await getHoroscopeAction(input);
@@ -58,7 +104,11 @@ export function HoroscopeForm() {
     setIsLoading(false);
 
     if (result.success && result.data) {
-      localStorage.setItem('horoscopeResult', JSON.stringify(result.data));
+      try {
+        localStorage.setItem('horoscopeResult', JSON.stringify(result.data));
+      } catch (e) {
+        console.error("Could not save horoscope result", e);
+      }
       router.push('/horoscope');
     } else {
       toast({
@@ -79,7 +129,7 @@ export function HoroscopeForm() {
       </CardHeader>
       <CardContent>
         {isLoading ? (
-          <div className="flex flex-col items-center justify-center min-h-[380px]">
+          <div className="flex flex-col items-center justify-center min-h-[480px]">
             <ZodiacWheel />
           </div>
         ) : (
@@ -101,44 +151,68 @@ export function HoroscopeForm() {
                   </FormItem>
                 )}
               />
-              <FormField
-                control={form.control}
-                name="dateOfBirth"
-                render={({ field }) => (
-                  <FormItem className="flex flex-col">
-                    <FormLabel>Date of Birth</FormLabel>
-                    <Popover>
-                      <PopoverTrigger asChild>
-                        <FormControl>
-                          <Button
-                            variant={'outline'}
-                            className={cn(
-                              'w-full pl-3 text-left font-normal',
-                              !field.value && 'text-muted-foreground'
-                            )}
-                          >
-                            {field.value ? format(field.value, 'PPP') : <span>Pick a date</span>}
-                            <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
-                          </Button>
-                        </FormControl>
-                      </PopoverTrigger>
-                      <PopoverContent className="w-auto p-0" align="start">
-                        <Calendar
-                          mode="single"
-                          captionLayout="dropdown-buttons"
-                          fromYear={1920}
-                          toYear={new Date().getFullYear()}
-                          selected={field.value}
-                          onSelect={field.onChange}
-                          disabled={(date) => date > new Date() || date < new Date('1900-01-01')}
-                          initialFocus
-                        />
-                      </PopoverContent>
-                    </Popover>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
+               <div>
+                <FormLabel>Date of Birth</FormLabel>
+                <div className="grid grid-cols-3 gap-3 mt-2">
+                  <FormField
+                    control={form.control}
+                    name="month"
+                    render={({ field }) => (
+                      <FormItem>
+                        <Select onValueChange={field.onChange} value={field.value}>
+                          <FormControl>
+                            <SelectTrigger>
+                              <SelectValue placeholder="Month" />
+                            </SelectTrigger>
+                          </FormControl>
+                          <SelectContent>
+                            {months.map(m => <SelectItem key={m.value} value={m.value}>{m.label}</SelectItem>)}
+                          </SelectContent>
+                        </Select>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                  <FormField
+                    control={form.control}
+                    name="day"
+                    render={({ field }) => (
+                      <FormItem>
+                        <Select onValueChange={field.onChange} value={field.value}>
+                          <FormControl>
+                            <SelectTrigger>
+                              <SelectValue placeholder="Day" />
+                            </SelectTrigger>
+                          </FormControl>
+                          <SelectContent>
+                            {days.map(d => <SelectItem key={d.value} value={d.value}>{d.label}</SelectItem>)}
+                          </SelectContent>
+                        </Select>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                  <FormField
+                    control={form.control}
+                    name="year"
+                    render={({ field }) => (
+                      <FormItem>
+                         <Select onValueChange={field.onChange} value={field.value}>
+                          <FormControl>
+                            <SelectTrigger>
+                              <SelectValue placeholder="Year" />
+                            </SelectTrigger>
+                          </FormControl>
+                          <SelectContent>
+                            {years.map(y => <SelectItem key={y.value} value={y.value}>{y.label}</SelectItem>)}
+                          </SelectContent>
+                        </Select>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                </div>
+              </div>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <FormField
                   control={form.control}

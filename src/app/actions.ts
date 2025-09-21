@@ -16,6 +16,9 @@ export type HoroscopeResult = {
   dateOfBirth: string;
   horoscope: string;
   astrologicalFact: string;
+  luckyColor: string;
+  luckyNumber: number;
+  thingsToAvoid: string[];
 };
 
 type ActionResult = {
@@ -47,6 +50,9 @@ export async function getHoroscopeAction(input: GenerateDailyHoroscopeInput): Pr
       dateOfBirth: input.dateOfBirth,
       horoscope: result.horoscope,
       astrologicalFact: result.astrologicalFact,
+      luckyColor: result.luckyColor,
+      luckyNumber: result.luckyNumber,
+      thingsToAvoid: result.thingsToAvoid,
     };
 
     return { success: true, data: responseData };

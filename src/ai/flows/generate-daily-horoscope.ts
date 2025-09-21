@@ -28,6 +28,9 @@ const GenerateDailyHoroscopeOutputSchema = z.object({
   astrologicalFact: z
     .string()
     .describe('An interesting astrological fact related to the user or general astrology.'),
+  luckyColor: z.string().describe("The user's lucky color for the day."),
+  luckyNumber: z.number().describe("The user's lucky number for the day."),
+  thingsToAvoid: z.array(z.string()).describe("A list of things the user should avoid today."),
 });
 export type GenerateDailyHoroscopeOutput = z.infer<
   typeof GenerateDailyHoroscopeOutputSchema
@@ -53,7 +56,11 @@ const prompt = ai.definePrompt({
 
   Synthesize an astrological chart interpretation with general emotional advice and provide a personalized daily horoscope.
 
-  Also, provide an interesting astrological fact related to their profile or general astrology.
+  Also, provide the following for the user's day:
+  - An interesting astrological fact related to their profile or general astrology.
+  - A lucky color.
+  - A lucky number.
+  - A short list of 2-3 things to avoid.
   `,
 });
 

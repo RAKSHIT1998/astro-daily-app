@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
 import { StarryBackground } from '@/components/starry-background';
+import { AppHeader } from '@/components/app-header';
 
 export const metadata: Metadata = {
   title: 'Astro Daily',
@@ -22,7 +23,8 @@ export default function RootLayout({
       </head>
       <body className="font-body antialiased">
         <StarryBackground />
-        <main className="relative z-10">
+        <AppHeader />
+        <main className="relative z-10 pt-20">
           {children}
         </main>
         <Toaster />
